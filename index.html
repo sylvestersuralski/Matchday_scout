@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f1d">
+<title>FOOTBALL INDEX | Every Player. Every Number.</title>
+<style>
+:root{--bg:#080f1d;--panel:#101c2e;--gold:#d8b45b;--white:#f4f5f8;--muted:#91a0b5;--line:#24334a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#080f1df2;z-index:5}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px}.logo span{color:var(--gold)}
+nav{display:flex;gap:23px}nav button,.menu{background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer}
+nav button:hover,nav button.active{color:var(--gold)}
+.menu{display:none;font-size:24px}
+main{max-width:1200px;margin:auto;padding:35px 22px}
+.hero{padding:65px 35px;background:linear-gradient(115deg,#14243b,#0b1424 70%);border:1px solid var(--line);border-radius:16px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(38px,7vw,68px);margin:18px 0 10px;line-height:1.04}
+h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px}
+.search{display:flex;gap:10px;max-width:650px;margin-top:30px}
+input,select{background:#080f1d;color:white;border:1px solid #34445c;padding:15px;border-radius:8px;font-size:15px;min-width:0}
+.search input{flex:1}
+button.primary{background:var(--gold);color:#101725;border:0;padding:14px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+section{margin-top:42px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h2{font-size:24px;margin:0}
+.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:12px}
+.player{display:flex;align-items:center;gap:15px}
+.avatar{width:55px;height:55px;border-radius:50%;background:#263b55;display:grid;place-items:center;font-size:22px;color:var(--gold);font-weight:bold}
+.player h3{margin:0 0 5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.stat{background:#0b1525;padding:12px;border-radius:7px}
+.stat strong{display:block;color:var(--gold);font-size:20px}
+.stat small{color:var(--muted)}
+.tag{font-size:11px;color:var(--gold);border:1px solid #68572e;padding:5px 8px;border-radius:20px}
+.leagues{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.league{background:var(--panel);padding:18px;border:1px solid var(--line);border-radius:10px}
+.league b{display:block;margin-bottom:6px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:10px;overflow:hidden}
+td,th{text-align:left;padding:15px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--gold);font-size:12px}
+td{font-size:14px}
+.page{display:none}.page.active{display:block}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.filters input,.filters select{flex:1}
+.compare-box{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.compare-box select{width:100%}
+.bar{height:9px;background:#26364b;border-radius:10px;margin:9px 0 17px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--gold)}
+footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:var(--muted);margin-top:60px;font-size:13px}
+.notice{color:#e6c978;font-size:12px;margin-top:18px}
+@media(max-width:700px){
+header{padding:0 17px}nav{display:none;position:absolute;top:75px;left:0;right:0;background:#101c2e;padding:20px;flex-direction:column;gap:20px}nav.open{display:flex}.menu{display:block}
+main{padding:20px 14px}.hero{padding:40px 20px}.grid,.leagues{grid-template-columns:1fr}.search{flex-direction:column}.compare-box{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">FOOTBALL <span>INDEX</span></div>
+<button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+<nav id="nav">
+<button class="active" onclick="showPage('home',this)">HOME</button>
+<button onclick="showPage('players',this)">PLAYERS</button>
+<button onclick="showPage('compare',this)">COMPARE</button>
+<button onclick="showPage('leagues',this)">LEAGUES</button>
+<button onclick="showPage('clubs',this)">CLUBS</button>
+<button onclick="showPage('discover',this)">DISCOVER</button>
+</nav>
+</header>
+
+<main>
+<div id="home" class="page active">
+<div class="hero">
+<div class="eyebrow">THE GLOBAL FOOTBALL DATABASE</div>
+<h1>EVERY PLAYER.<br><span>EVERY NUMBER.</span></h1>
+<p>Every Player. Every Number. Every Detail.</p>
+<div class="search">
+<input id="homeSearch" placeholder="Search any football player..." onkeydown="if(event.key==='Enter')searchPlayer()">
+<button class="primary" onclick="searchPlayer()">SEARCH →</button>
+</div>
+<p class="notice">DEMO VERSION · Sample data, not live statistics.</p>
+</div>
+<section>
+<div class="section-head"><h2>Featured Players</h2><span class="tag">DEMO DATA</span></div>
+<div class="grid" id="featured"></div>
+</section>
+<section>
+<div class="section-head"><h2>Popular Leagues</h2></div>
+<div class="leagues">
+<div class="league">🏴 <b>Premier League</b><span class="muted">England</span></div>
+<div class="league">🇪🇸 <b>La Liga</b><span class="muted">Spain</span></div>
+<div class="league">🇩🇪 <b>Bundesliga</b><span class="muted">Germany</span></div>
+<div class="league">🇮🇹 <b>Serie A</b><span class="muted">Italy</span></div>
+<div class="league">🇫🇷 <b>Ligue 1</b><span class="muted">France</span></div>
+<div class="league">🇩🇰 <b>Danish Superliga</b><span class="muted">Denmark</span></div>
+</div>
+</section>
+<section>
+<div class="section-head"><h2>Latest Statistics</h2><span class="tag">ILLUSTRATIVE</span></div>
+<div class="card"><p class="muted">Connect an authorized football data API to display verified live statistics, league tables and match results here.</p></div>
+</section>
+</div>
+
+<div id="players" class="page">
+<div class="eyebrow">GLOBAL DATABASE</div><h1>PLAYER <span>DATABASE</span></h1>
+<p class="muted">Explore player profiles and performance information.</p>
+<div class="filters"><input id="playerFilter" placeholder="Search player, club or nationality..." oninput="renderPlayers()"></div>
+<div class="grid" id="allPlayers"></div>
+</div>
+
+<div id="compare" class="page">
+<div class="eyebrow">HEAD TO HEAD</div><h1>PLAYER <span>COMPARE</span></h1>
+<p class="muted">Compare two players using illustrative sample data.</p>
+<div class="compare-box">
+<div class="card"><label>PLAYER ONE</label><select id="p1" onchange="comparePlayers()"></select></div>
+<div class="card"><label>PLAYER TWO</label><select id="p2" onchange="comparePlayers()"></select></div>
+</div>
+<section id="comparison" class="card"></section>
+</div>
+
+<div id="leagues" class="page">
+<div class="eyebrow">INTERNATIONAL FOOTBALL</div><h1>GLOBAL <span>LEAGUES</span></h1>
+<div class="leagues">
+<div class="league"><b>🏴 Premier League</b>England</div>
+<div class="league"><b>🇪🇸 La Liga</b>Spain</div>
+<div class="league"><b>🇩🇪 Bundesliga</b>Germany</div>
+<div class="league"><b>🇮🇹 Serie A</b>Italy</div>
+<div class="league"><b>🇫🇷 Ligue 1</b>France</div>
+<div class="league"><b>🇩🇰 Superliga</b>Denmark</div>
+</div>
+<section class="card"><h2>League statistics</h2><p class="muted">Real league tables and results will appear when an authorized data API is connected.</p></section>
+</div>
+
+<div id="clubs" class="page">
+<div class="eyebrow">CLUB DIRECTORY</div><h1>FOOTBALL <span>CLUBS</span></h1>
+<div class="filters"><input id="clubFilter" placeholder="Search club..." oninput="renderClubs()"></div>
+<div class="grid" id="clubsGrid"></div>
+</div>
+
+<div id="discover" class="page">
+<div class="eyebrow">NEXT GENERATION</div><h1>DISCOVER <span>TALENT</span></h1>
+<p class="muted">Explore the next generation of football talent.</p>
+<div class="filters">
+<select id="positionFilter" onchange="renderDiscover()"><option value="">All positions</option><option>Forward</option><option>Midfielder</option><option>Defender</option></select>
+<select id="ageFilter" onchange="renderDiscover()"><option value="">All ages</option><option value="21">21 and under</option><option value="25">25 and under</option></select>
+</div>
+<div class="grid" id="discoverGrid"></div>
+</div>
+</main>
+
+<footer>
+<div class="logo">FOOTBALL <span>INDEX</span></div>
+<p>Every Player. Every Number. Every Detail.</p>
+<p>Independent football analytics platform.</p>
+<p>Sample information is illustrative and not verified match statistics.</p>
+</footer>
+
+<script>
+const players=[
+{name:"Erling Haaland",club:"Manchester City",country:"Norway",age:25,position:"Forward",goals:27,assists:5,apps:31,minutes:2500},
+{name:"Kylian Mbappé",club:"Real Madrid",country:"France",age:27,position:"Forward",goals:30,assists:7,apps:32,minutes:2700},
+{name:"Jude Bellingham",club:"Real Madrid",country:"England",age:22,position:"Midfielder",goals:12,assists:8,apps:28,minutes:2300},
+{name:"Lamine Yamal",club:"Barcelona",country:"Spain",age:18,position:"Forward",goals:10,assists:12,apps:30,minutes:2400},
+{name:"Vinícius Júnior",club:"Real Madrid",country:"Brazil",age:25,position:"Forward",goals:18,assists:9,apps:29,minutes:2350},
+{name:"Pedri",club:"Barcelona",country:"Spain",age:23,position:"Midfielder",goals:5,assists:8,apps:25,minutes:1900}
+];
+const clubs=["Manchester City","Real Madrid","Barcelona","Liverpool","Arsenal","Bayern Munich","Paris Saint-Germain","AC Milan","Juventus","FC Copenhagen"];
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+document.getElementById('nav').classList.remove('open');
+}
+function card(p){
+return `<div class="card"><div class="player"><div class="avatar">${p.name.split(' ').map(x=>x[0]).slice(0,2).join('')}</div><div><h3>${p.name}</h3><span class="muted">${p.club} · ${p.country}</span></div></div><div class="stats"><div class="stat"><strong>${p.goals}</strong><small>Goals*</small></div><div class="stat"><strong>${p.assists}</strong><small>Assists*</small></div><div class="stat"><strong>${p.apps}</strong><small>Apps*</small></div></div><p class="muted">${p.age} years · ${p.position}</p><span class="tag">SAMPLE DATA</span></div>`;
+}
+function renderFeatured(){document.getElementById('featured').innerHTML=players.slice(0,3).map(card).join('')}
+function renderPlayers(){
+let q=document.getElementById('playerFilter').value.toLowerCase();
+document.getElementById('allPlayers').innerHTML=players.filter(p=>(p.name+' '+p.club+' '+p.country).toLowerCase().includes(q)).map(card).join('');
+}
+function searchPlayer(){
+showPage('players',document.querySelectorAll('nav button')[1]);
+document.getElementById('playerFilter').value=document.getElementById('homeSearch').value;
+renderPlayers();
+}
+function comparePlayers(){
+let a=players[+document.getElementById('p1').value],b=players[+document.getElementById('p2').value];
+let metrics=[['Goals','goals'],['Assists','assists'],['Appearances','apps'],['Minutes','minutes']];
+document.getElementById('comparison').innerHTML=metrics.map(([label,key])=>{
+let max=Math.max(a[key],b[key],1);
+return `<h3>${label}</h3><div class="section-head"><b>${a.name}: ${a[key]}</b><b>${b[key]} : ${b.name}</b></div><div class="compare-box"><div class="bar"><span style="width:${a[key]/max*100}%"></span></div><div class="bar"><span style="width:${b[key]/max*100}%"></span></div></div>`;
+}).join('')+'<p class="notice">Illustrative sample data only. Not verified statistics.</p>';
+}
+function renderClubs(){
+let q=document.getElementById('clubFilter').value.toLowerCase();
+document.getElementById('clubsGrid').innerHTML=clubs.filter(c=>c.toLowerCase().includes(q)).map(c=>`<div class="card"><h3>⚽ ${c}</h3><p class="muted">Club profile · Squad data not connected</p></div>`).join('');
+}
+function renderDiscover(){
+let pos=document.getElementById('positionFilter').value,age=document.getElementById('ageFilter').value;
+document.getElementById('discoverGrid').innerHTML=players.filter(p=>(!pos||p.position===pos)&&(!age||p.age<=+age)).map(card).join('');
+}
+players.forEach((p,i)=>{
+document.getElementById('p1').add(new Option(p.name,i));
+document.getElementById('p2').add(new Option(p.name,i));
+});
+document.getElementById('p2').value=1;
+renderFeatured();renderPlayers();renderClubs();renderDiscover();comparePlayers();
+</script>
+</body>
+</html>
